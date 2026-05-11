@@ -1,612 +1,1024 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no, viewport-fit=cover">
-  <title>Вопросы к экзамену · МДК 02.02 · Технология монтажа и эксплуатация мультисервисных сетей</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no, viewport-fit=cover">
+    <title>Вопросы к экзамену · МДК 02.02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #070710;
+            --paper-bg: rgba(14, 14, 30, 0.82);
+            --mint: #b8f2d8;
+            --mint-bright: #d4ffea;
+            --mint-soft: #8ad4b0;
+            --mint-dim: #5daa82;
+            --border-subtle: rgba(160, 230, 200, 0.15);
+            --border-glow: rgba(160, 240, 200, 0.4);
+            --card-bg: rgba(20, 20, 42, 0.6);
+            --card-open: rgba(26, 26, 54, 0.78);
+            --radius-lg: 36px;
+            --radius-md: 18px;
+            --radius-sm: 14px;
+        }
 
-    body {
-      background: #0a0a14;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Open Sans', sans-serif;
-      padding: 16px 12px 32px;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.5;
-      color: #b5f0d5;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* --- Звёздное небо --- */
-    .stars-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+        body {
+            background: var(--bg-deep);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 16px 12px 40px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+            color: var(--mint);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .star {
-      position: absolute;
-      background: white;
-      border-radius: 50%;
-      animation: twinkle var(--duration) ease-in-out infinite;
-      animation-delay: var(--delay);
-      opacity: 0;
-    }
+        /* ─────────── ИНТРО ─────────── */
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            pointer-events: all;
+            animation: introFadeOut 0.7s ease-out 1.5s forwards;
+        }
+        .intro-glow {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(160, 240, 200, 0.5) 0%, transparent 70%);
+            animation: introPulse 1.5s ease-out forwards;
+            position: absolute;
+        }
+        .intro-ring {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px solid rgba(160, 240, 200, 0.5);
+            animation: introRing 1.5s ease-out forwards;
+            position: absolute;
+        }
+        .intro-icon {
+            font-size: 3rem;
+            z-index: 1;
+            animation: introBounce 1.5s ease-out forwards;
+        }
+        .intro-text {
+            color: var(--mint-bright);
+            font-weight: 650;
+            font-size: 1.2rem;
+            margin-top: 100px;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            animation: introText 1.5s ease-out forwards;
+            text-align: center;
+        }
+        @keyframes introPulse {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            40% {
+                transform: scale(3.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(6);
+                opacity: 0;
+            }
+        }
+        @keyframes introRing {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            30% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+        @keyframes introBounce {
+            0% {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-8px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes introText {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            60% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes introFadeOut {
+            to {
+                opacity: 0;
+                pointer-events: none;
+                visibility: hidden;
+            }
+        }
 
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.4); }
-    }
+        /* ─────────── ЗВЁЗДНОЕ НЕБО ─────────── */
+        .stars-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300vh;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform;
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation:
+                twinkle var(--duration) ease-in-out infinite,
+                drift var(--drift-dur) ease-in-out infinite;
+            animation-delay: var(--delay), 0s;
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.7);
+            }
+        }
+        @keyframes drift {
+            0%,
+            100% {
+                translate: 0 0;
+            }
+            25% {
+                translate: 3px -5px;
+            }
+            50% {
+                translate: -2px -2px;
+            }
+            75% {
+                translate: -4px 3px;
+            }
+        }
 
-    /* --- Основной контейнер --- */
-    .paper {
-      max-width: 700px;
-      width: 100%;
-      background: rgba(18, 18, 30, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 32px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(180, 240, 210, 0.15);
-      padding: 20px 16px 28px;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 1;
-    }
+        /* ─────────── ПАДАЮЩАЯ ЗВЕЗДА ─────────── */
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent);
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 0;
+            animation: shoot 0.9s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes shoot {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(-25deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(400px, 300px) rotate(-25deg);
+            }
+        }
 
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      text-align: center;
-      margin: 4px 0 10px;
-      color: #c6ffe0;
-      letter-spacing: -0.3px;
-      padding: 0 4px;
-      text-shadow: 0 0 20px rgba(160, 255, 210, 0.4);
-    }
+        /* ─────────── ОСНОВНОЙ КОНТЕЙНЕР ─────────── */
+        .paper {
+            max-width: 750px;
+            width: 100%;
+            background: var(--paper-bg);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: var(--radius-lg);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.55),
+                0 0 0 1px var(--border-subtle),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            padding: 28px 16px 36px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            animation: paperSlideIn 0.8s ease-out 0.2s both;
+        }
+        @keyframes paperSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    .subtitle {
-      font-size: 0.85rem;
-      text-align: center;
-      color: #8ad4b0;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(180, 240, 210, 0.2);
-      padding-bottom: 14px;
-    }
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 6px;
+            color: var(--mint-bright);
+            letter-spacing: -0.3px;
+            text-shadow: 0 0 24px rgba(160, 255, 210, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .subtitle {
+            font-size: 0.78rem;
+            text-align: center;
+            color: var(--mint-soft);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 16px;
+            line-height: 1.5;
+        }
 
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+        /* ─────────── ПОИСК ─────────── */
+        .search-wrapper {
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 13px 20px 13px 44px;
+            border-radius: 40px;
+            border: 1px solid rgba(160, 240, 200, 0.25);
+            background: rgba(18, 18, 36, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--mint-bright);
+            font-size: 0.93rem;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+            letter-spacing: 0.2px;
+        }
+        .search-input::placeholder {
+            color: var(--mint-dim);
+            opacity: 0.7;
+        }
+        .search-input:focus {
+            border-color: rgba(160, 240, 200, 0.55);
+            box-shadow: 0 0 22px rgba(100, 220, 160, 0.2);
+            background: rgba(22, 22, 42, 0.8);
+        }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--mint-dim);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.3s;
+        }
+        .search-input:focus+.search-icon {
+            color: var(--mint-soft);
+        }
+        .search-clear {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--mint-dim);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px 8px;
+            border-radius: 50%;
+            display: none;
+            transition: all 0.2s;
+        }
+        .search-clear.visible {
+            display: block;
+        }
+        .search-clear:hover {
+            color: var(--mint-bright);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .no-results {
+            text-align: center;
+            color: var(--mint-dim);
+            padding: 32px 16px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .no-results.visible {
+            display: block;
+        }
 
-    details {
-      background: rgba(22, 22, 38, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(180, 240, 210, 0.18);
-      border-radius: 18px;
-      padding: 8px 12px;
-      transition: all 0.25s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
+        /* ─────────── КНОПКИ ─────────── */
+        .controls-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: rgba(26, 26, 48, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(160, 240, 200, 0.22);
+            color: var(--mint);
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.84rem;
+            font-weight: 550;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            letter-spacing: 0.2px;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn:hover {
+            background: rgba(36, 36, 60, 0.75);
+            border-color: rgba(160, 240, 200, 0.5);
+            box-shadow: 0 0 16px rgba(100, 200, 150, 0.15);
+        }
 
-    details[open] {
-      border-color: rgba(160, 255, 210, 0.45);
-      background: rgba(28, 28, 48, 0.8);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(130, 240, 190, 0.1);
-    }
+        /* ─────────── ЗАГОЛОВКИ ГРУПП ─────────── */
+        .group-title {
+            font-size: 0.85rem;
+            font-weight: 650;
+            color: #a0e8c8;
+            margin: 22px 0 10px;
+            padding: 7px 14px;
+            border-left: 3px solid var(--mint-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.4px;
+            animation: groupFadeIn 0.5s ease-out both;
+        }
+        .group-title:first-of-type {
+            margin-top: 0;
+        }
+        @keyframes groupFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
 
-    summary {
-      font-weight: 590;
-      font-size: 1rem;
-      padding: 10px 8px;
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      color: #c6ffe0;
-      line-height: 1.4;
-      touch-action: manipulation;
-    }
+        /* ─────────── КАРТОЧКА ВОПРОСА ─────────── */
+        details {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        details[open] {
+            border-color: var(--border-glow);
+            background: var(--card-open);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(120, 220, 170, 0.12);
+        }
+        summary {
+            font-weight: 590;
+            font-size: 0.96rem;
+            padding: 14px 14px;
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #d4ffe8;
+            line-height: 1.45;
+            touch-action: manipulation;
+            user-select: none;
+            transition: background 0.2s;
+            border-radius: var(--radius-md);
+        }
+        summary:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(160, 240, 200, 0.12);
+            color: #a8f5cc;
+            font-weight: 650;
+            font-size: 0.76rem;
+            min-width: 34px;
+            height: 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(160, 240, 200, 0.28);
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+        details[open] .q-num {
+            background: rgba(160, 240, 200, 0.2);
+            border-color: rgba(160, 240, 200, 0.5);
+            box-shadow: 0 0 10px rgba(130, 230, 180, 0.25);
+        }
+        .q-text {
+            flex: 1;
+        }
+        .arrow-icon {
+            margin-left: auto;
+            font-size: 1.1rem;
+            color: var(--mint-dim);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        details[open] .arrow-icon {
+            transform: rotate(90deg);
+            color: #a0f5c8;
+        }
+        .answer {
+            padding: 0 14px 14px 56px;
+            font-size: 0.88rem;
+            color: #c2f0da;
+            line-height: 1.65;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease, padding 0.25s;
+        }
+        details[open] .answer {
+            max-height: 3000px;
+        }
+        .answer p {
+            margin-bottom: 8px;
+        }
+        .answer ul {
+            padding-left: 20px;
+            margin: 6px 0 10px;
+        }
+        .answer li {
+            margin-bottom: 6px;
+        }
+        .answer strong,
+        .answer b {
+            color: #e0fff0;
+            font-weight: 600;
+        }
 
-    summary::-webkit-details-marker {
-      display: none;
-    }
+        /* ─────────── КНОПКА НАВЕРХ ─────────── */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 22px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(20, 28, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(160, 240, 200, 0.3);
+            color: var(--mint);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.35s ease;
+            z-index: 99;
+            pointer-events: none;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        .scroll-top-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .scroll-top-btn:hover {
+            border-color: #a0f5c8;
+            box-shadow: 0 0 18px rgba(120, 210, 160, 0.35);
+            color: #fff;
+        }
+        .scroll-top-btn:active {
+            transform: scale(0.9);
+        }
 
-    .question-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(160, 240, 200, 0.15);
-      color: #a0f5c8;
-      font-weight: 600;
-      font-size: 0.8rem;
-      min-width: 32px;
-      height: 26px;
-      border-radius: 18px;
-      margin-right: 4px;
-      flex-shrink: 0;
-      border: 1px solid rgba(160, 240, 200, 0.25);
-    }
+        /* ─────────── АДАПТИВ ─────────── */
+        @media (max-width: 500px) {
+            .paper {
+                padding: 18px 10px 24px;
+                border-radius: 24px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            summary {
+                font-size: 0.88rem;
+                padding: 12px 10px;
+                gap: 7px;
+            }
+            .answer {
+                padding-left: 28px;
+                font-size: 0.83rem;
+            }
+            .btn {
+                padding: 8px 13px;
+                font-size: 0.78rem;
+            }
+            .search-input {
+                padding: 11px 14px 11px 36px;
+                font-size: 0.85rem;
+            }
+            .q-num {
+                min-width: 28px;
+                height: 24px;
+                font-size: 0.7rem;
+            }
+            .scroll-top-btn {
+                bottom: 14px;
+                right: 12px;
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
+            }
+        }
 
-    .arrow {
-      margin-left: auto;
-      font-size: 1.2rem;
-      color: #6dbd95;
-      transition: transform 0.25s;
-      display: flex;
-      align-items: center;
-      padding-left: 6px;
-    }
-
-    details[open] .arrow {
-      transform: rotate(90deg);
-      color: #a0f5c8;
-    }
-
-    .answer {
-      padding: 8px 10px 14px 42px;
-      font-size: 0.92rem;
-      color: #b5f0d5;
-      border-top: 1px solid rgba(180, 240, 210, 0.18);
-      margin-top: 4px;
-    }
-
-    .answer p {
-      margin-bottom: 8px;
-    }
-
-    .answer ul {
-      padding-left: 18px;
-      margin: 6px 0 10px;
-    }
-
-    .answer li {
-      margin-bottom: 5px;
-    }
-
-    .answer strong {
-      color: #d0ffe8;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.75rem;
-      color: #6dbd95;
-      margin-top: 14px;
-    }
-
-    /* адаптивные мелочи */
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 1.35rem;
-      }
-      .answer {
-        padding-left: 16px;
-        font-size: 0.88rem;
-      }
-      summary {
-        font-size: 0.95rem;
-      }
-    }
-  </style>
+        /* Скрытие через JS-поиск */
+        details.search-hidden {
+            display: none !important;
+        }
+        .group-title.search-hidden {
+            display: none !important;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Звёздное небо -->
-  <div class="stars-container" id="starsContainer"></div>
-
-  <div class="paper">
-    <h1>🌙 Экзамен · МДК 02.02</h1>
-    <div class="subtitle">
-      Технология монтажа и эксплуатация мультисервисных сетей мобильной связи и кабельного телевидения<br>
-      Специальность: Системы радиосвязи, мобильной связи и телерадиовещания · Курс 3
+    <!-- ═══════════ ИНТРО ═══════════ -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-glow"></div>
+        <div class="intro-ring"></div>
+        <div class="intro-icon">🌙</div>
+        <div class="intro-text">МДК 02.02<br>Мультисервисные сети</div>
     </div>
 
-    <div class="faq-list" id="faqContainer">
-      <!-- Вопросы будут вставлены JavaScript -->
+    <!-- ═══════════ ЗВЁЗДЫ ═══════════ -->
+    <div class="stars-layer" id="starsLayer1"></div>
+    <div class="stars-layer" id="starsLayer2" style="opacity:0.65;"></div>
+
+    <!-- ═══════════ ОСНОВНОЙ БЛОК ═══════════ -->
+    <div class="paper" id="mainPaper">
+        <h1>🌙 Экзамен · МДК 02.02</h1>
+        <div class="subtitle">
+            Технология монтажа и эксплуатация мультисервисных сетей<br>
+            Специальность: Системы радиосвязи, мобильной связи и телерадиовещания · Курс 3
+        </div>
+
+        <div class="search-wrapper">
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск по вопросам и ответам..." autocomplete="off">
+            <span class="search-icon">🔍</span>
+            <button class="search-clear" id="searchClear" title="Очистить">✕</button>
+        </div>
+        <div class="no-results" id="noResults">Ничего не найдено 😔<br><small>Попробуйте изменить запрос</small></div>
+
+        <div class="controls-row">
+            <button class="btn" id="expandAllBtn"><span>📖</span> Развернуть все</button>
+            <button class="btn" id="collapseAllBtn"><span>📕</span> Свернуть все</button>
+        </div>
+
+        <div id="faqContainer"></div>
+        <div style="text-align:center;font-size:0.73rem;color:var(--mint-dim);margin-top:16px;">
+            ✨ Нажмите на вопрос — ответ раскроется
+        </div>
     </div>
-    <div class="footer-note">✨ Нажмите на вопрос — появится полный ответ</div>
-  </div>
 
-  <script>
-    // --- Генерация звёзд ---
-    (function createStars() {
-      const container = document.getElementById('starsContainer');
-      const starCount = 140;
-      let html = '';
-      for (let i = 0; i < starCount; i++) {
-        const size = Math.random() * 2.5 + 0.8;
-        const left = Math.random() * 100;
-        const top = Math.random() * 100;
-        const duration = Math.random() * 3 + 2.5;
-        const delay = Math.random() * 4;
-        html += `<div class="star" style="
-          width:${size}px; height:${size}px;
-          left:${left}%; top:${top}%;
-          --duration:${duration}s;
-          --delay:${delay}s;
-        "></div>`;
-      }
-      container.innerHTML = html;
-    })();
+    <div class="scroll-top-btn" id="scrollTopBtn" title="Наверх">↑</div>
 
-    // --- Вопросы и ответы ---
-    const questionsData = [
-      {
-        question: "Приведите основные этапы развития СКТ, поясните их особенности на примере структурных схем сетей кабельного телевидения.",
-        answer: `
-          <p><strong>Основные этапы:</strong></p>
-          <ul>
-            <li><strong>Коллективные антенны (СКПТ):</strong> одна антенна на дом, сигнал распределяется по коаксиальному кабелю. Усиление только на входе.</li>
-            <li><strong>Гибридные волоконно-коаксиальные сети (HFC):</strong> оптика до узла, далее коаксиал. Появляется обратный канал.</li>
-            <li><strong>Цифровые интерактивные сети:</strong> DOCSIS, IPTV, VOD. Активное использование IP-протоколов и глубокое проникновение оптики.</li>
-          </ul>
-          <p>В ранних схемах – антенна → усилитель → магистраль → ответвители. В HFC добавляется оптический узел и обратный канал.</p>
-        `
-      },
-      {
-        question: "Перечислите основные параметры, используемые для настройки и расчетов СКТ, дайте их определения, поясните особенности.",
-        answer: `
-          <p><strong>Основные параметры:</strong></p>
-          <ul>
-            <li><strong>Отношение сигнал/шум (C/N):</strong> разница между уровнем несущей и шумом. Определяет качество изображения.</li>
-            <li><strong>Нелинейные искажения CSO/CTB:</strong> продукты интермодуляции, возникающие в усилителях.</li>
-            <li><strong>Уровень сигнала (дБмкВ):</strong> должен быть в пределах, заданных стандартом.</li>
-            <li><strong>Амплитудно-частотная характеристика (АЧХ):</strong> неравномерность усиления в полосе.</li>
-          </ul>
-        `
-      },
-      {
-        question: "Перечислите основные параметры усилителей СКТ, дайте их определения, поясните необходимость их применения.",
-        answer: `
-          <p><strong>Параметры усилителей:</strong></p>
-          <ul>
-            <li><strong>Коэффициент усиления (G):</strong> разница между выходным и входным уровнем, дБ.</li>
-            <li><strong>Максимальный выходной уровень:</strong> уровень, при котором искажения остаются допустимыми.</li>
-            <li><strong>Коэффициент шума (NF):</strong> ухудшение C/N, вносимое усилителем.</li>
-            <li><strong>Диапазон АРУ (автоматическая регулировка усиления).</strong></li>
-          </ul>
-          <p>Применяются для компенсации затухания в кабеле и обеспечения необходимого уровня сигнала у абонента.</p>
-        `
-      },
-      {
-        question: "Приведите примеры основных разновидностей линейных искажений ТВ сигнала, поясните причины их возникновения в сетях СКТ и способы борьбы.",
-        answer: `
-          <p><strong>Линейные искажения:</strong> неравномерность АЧХ и нелинейность фазы. Проявляются как повторы контуров, снижение четкости.</p>
-          <p><strong>Причины:</strong> длинные каскады усилителей, несогласованные отводы, некачественный кабель.</p>
-          <p><strong>Борьба:</strong> эквалайзеры (наклон), корректоры группового времени замедления, точное согласование.</p>
-        `
-      },
-      {
-        question: "Как осуществляется выбор рабочих частот для ретрансляции программ в СКТ, диапазоны частот для ТВ вещания, поясните особенности формирования сетки частот СКТ.",
-        answer: `
-          <p>Используются диапазоны VHF (48,5–230 МГц) и UHF (470–862 МГц). В СКТ частоты распределяются согласно плану: прямой канал (DS) обычно 47–862 МГц, обратный канал (US) 5–42 МГц (Европа). Частоты выбираются так, чтобы избежать интерференции.</p>
-        `
-      },
-      {
-        question: "Резистивные элементы, аттенюаторы, их назначение, приведите типовые схемы аттенюаторов, поясните их работу.",
-        answer: `
-          <p>Аттенюаторы — резистивные делители для ослабления сигнала. Типовые схемы: Т-образная и П-образная. Обеспечивают постоянное входное/выходное сопротивление 75 Ом.</p>
-        `
-      },
-      {
-        question: "Трансформаторы и симметрирующие устройства, их назначение, приведите типовые схемы симметрирующих устройств, поясните их работу.",
-        answer: `
-          <p>Симметрирующие устройства (балун) преобразуют симметричную линию (300 Ом) в несимметричную (75 Ом). Обычно реализуются на ферритовых трансформаторах.</p>
-        `
-      },
-      {
-        question: "Перечислите основные стандарты, регламентирующие СКТ, дайте краткую характеристику каждого из них.",
-        answer: `
-          <p>EN 50083 (параметры сигнала), ГОСТ Р 52023 (Россия), DOCSIS (данные по коаксиалу), DVB-C/C2 (цифровое ТВ в кабеле).</p>
-        `
-      },
-      {
-        question: "Поясните назначение разветвителей в СКТ, приведите их схемы, поясните принцип работы.",
-        answer: `
-          <p>Разветвитель (splitter) делит входную мощность поровну между выходами. Реализуется на резисторах или трансформаторах. Схема — звезда.</p>
-        `
-      },
-      {
-        question: "Поясните назначение фильтров в СКТ, какие существуют типы фильтров, приведите их схемы.",
-        answer: `
-          <p>Фильтры нужны для выделения/подавления частотных диапазонов. Типы: ФНЧ, ФВЧ, полосовые, режекторные. Пример — канальный фильтр для выделения одного мультиплекса.</p>
-        `
-      },
-      {
-        question: "Поясните назначение диплексоров и мультиплексоров в СКТ, приведите их схемы, поясните принцип работы.",
-        answer: `
-          <p>Диплексор разделяет прямой и обратный каналы (фильтры низких/высоких частот). Мультиплексор объединяет/разделяет несколько частотных диапазонов.</p>
-        `
-      },
-      {
-        question: "Поясните назначение инжекторов питания в СКТ, приведите их схемы, поясните принцип работы.",
-        answer: `
-          <p>Инжектор вводит переменное напряжение (обычно 65 В) в коаксиальный кабель для дистанционного питания магистральных усилителей. Содержит фильтр, отделяющий ВЧ-сигнал от питания.</p>
-        `
-      },
-      {
-        question: "Усилители сигнала, используемые на коаксиальных участках СКТ. Поясните назначение домовых и магистральных усилителей сигнала, в чем их отличие.",
-        answer: `
-          <p>Домовые усилители — небольшой коэффициент усиления, работа в легких условиях. Магистральные — высокий уровень выходного сигнала, АРУ, термокомпенсация, предназначены для каскадирования.</p>
-        `
-      },
-      {
-        question: "Приведите структурную схему магистрального усилителя СКТ с обратным каналом, поясните её работу.",
-        answer: `
-          <p>Содержит два тракта: прямой (DS) и обратный (US), разделенные диплексорами. В прямом — предусилитель, аттенюатор, эквалайзер, мощный выходной каскад. В обратном — малошумящий усилитель и управление уровнем.</p>
-        `
-      },
-      {
-        question: "Приведите типовые структурные схемы выходных каскадов усилителей СКТ, поясните их работу.",
-        answer: `
-          <p>Обычно применяется двухтактный (push-pull) каскад или каскад с параллельным включением транзисторов для снижения искажений второго порядка и увеличения выходной мощности.</p>
-        `
-      },
-      {
-        question: "Абонентские розетки и ответвители, поясните назначение, устройство, приведите схему абонентского ответвителя и поясните её работу.",
-        answer: `
-          <p>Абонентский ответвитель (tap) отводит малую часть сигнала к абоненту, не разрывая магистральную линию. Состоит из направленного ответвителя и делителя.</p>
-        `
-      },
-      {
-        question: "Поясните назначение оптических передатчиков в СКТ, приведите типовую структурную схему и поясните её работу.",
-        answer: `
-          <p>Оптический передатчик преобразует электрический ВЧ-сигнал в оптический с помощью лазера (DFB). Схема включает усилитель, схему стабилизации и контроля мощности.</p>
-        `
-      },
-      {
-        question: "Поясните назначение оптических приемников в СКТ, приведите типовую структурную схему и поясните её работу.",
-        answer: `
-          <p>Приемник (оптический узел) преобразует оптический сигнал обратно в электрический с помощью PIN-фотодиода, затем усиливает его до нужного уровня для коаксиальной сети.</p>
-        `
-      },
-      {
-        question: "Приведите структурную схему магистрального усилителя АС1000 (комплектация как усилитель), поясните её работу.",
-        answer: `
-          <p>Вход → диплексор → аттенюатор → эквалайзер → предусилитель → мощный выходной каскад → диплексор → выход. Обратный канал пассивно проходит через фильтр.</p>
-        `
-      },
-      {
-        question: "Приведите структурную схему магистрального усилителя АС1000 в комплектации узла, поясните её работу.",
-        answer: `
-          <p>Добавляется оптический приемник на входе и оптический передатчик обратного канала (лазер). Выполняет роль оптического узла в коаксиально-оптической сети.</p>
-        `
-      },
-      {
-        question: "Приведите древовидную структурную схему домовой распределительной сети СКТ (на коаксиальном кабеле), поясните её работу.",
-        answer: `
-          <p>Кабель от домового усилителя последовательно разветвляется ответвителями (tap). Сигнал «проходит насквозь», а отводы подключаются к абонентам. Недостаток — накопление шума.</p>
-        `
-      },
-      {
-        question: "Приведите структурную схему домовой распределительной сети СКТ типа «звезда» (на коаксиальном кабеле), поясните её работу.",
-        answer: `
-          <p>От одного разветвителя (splitter) отдельные кабели идут напрямую к каждой квартирной розетке. Лучшая развязка и защита от помех из квартиры.</p>
-        `
-      },
-      {
-        question: "Поясните назначение оптических усилителей и повторителей в СКТ. Чем отличается усилитель от повторителя сигнала?",
-        answer: `
-          <p>Оптический усилитель (EDFA) усиливает световой сигнал напрямую без преобразования. Повторитель принимает оптический сигнал, регенерирует его в электрическом виде и передает заново — устраняет шум и искажения.</p>
-        `
-      },
-      {
-        question: "Поясните назначение систем волнового мультиплексирования. Приведите типовые структурные схемы поясните их работу.",
-        answer: `
-          <p>WDM (CWDM/DWDM) позволяет передавать несколько независимых оптических несущих (λ) по одному волокну, увеличивая пропускную способность. Схема: мультиплексор → волокно → демультиплексор.</p>
-        `
-      },
-      {
-        question: "Поясните назначение оптических разветвителей, поясните их работу, перечислите требования к оптическим разветвителям.",
-        answer: `
-          <p>Разветвитель (сплиттер) делит оптическую мощность. Требования: низкие вносимые потери, равномерность деления, широкополосность.</p>
-        `
-      },
-      {
-        question: "Поясните назначение оптических соединителей, поясните их характеристики, перечислите требования к оптическим соединителям.",
-        answer: `
-          <p>Соединители (коннекторы SC/APC) обеспечивают разъемное соединение волокон. Требования: малые вносимые потери (< 0.3 дБ), высокие обратные потери (> 60 дБ для APC).</p>
-        `
-      },
-      {
-        question: "Архитектура волоконно-оптических линий связи. Приведите типовую структурную схему ВОЛС СКТ поясните её работу.",
-        answer: `
-          <p>Головная станция → оптический передатчик → ВОЛС (кольцо или звезда) → оптический узел → коаксиальная домовая сеть.</p>
-        `
-      },
-      {
-        question: "Эфирный антенный пост. Поясните назначение, приведите типовую структурную схему, поясните работу схемы.",
-        answer: `
-          <p>Прием эфирных ТВ-каналов. Антенна → малошумящий усилитель → конвертор каналов → сумматор → подача в сеть.</p>
-        `
-      },
-      {
-        question: "Спутниковый антенный пост. Поясните назначение, приведите типовую структурную схему, поясните работу схемы.",
-        answer: `
-          <p>Прием со спутника. Антенна → LNB → мультисвич/трансмодулятор (QPSK в DVB-C) → головная станция.</p>
-        `
-      },
-      {
-        question: "Перечислите виды головных станций (ГС) и их категории, поясните особенности ГС различных видов и категорий.",
-        answer: `
-          <p>Аналоговые (модуляторы), цифровые (трансмодуляция DVB-S/S2 в DVB-C), IP-головки (MPEG-over-IP). Отличаются способом формирования выходного сигнала.</p>
-        `
-      },
-      {
-        question: "Применение систем адресного кодирования в СКТ, поясните их назначение и способы реализации.",
-        answer: `
-          <p>Условный доступ (CAS) для ограничения просмотра платных каналов. Реализуется через карты доступа (DVB-Crypt, Verimatrix) или CAM-модули.</p>
-        `
-      },
-      {
-        question: "Поясните для чего предназначены системы интерактивного телевидения, приведите общие сведения о них, поясните терминологию.",
-        answer: `
-          <p>Интерактивное ТВ позволяет абоненту управлять контентом: видео по запросу (VoD), перемотка, приложения. Включает STB, Middleware, обратный канал.</p>
-        `
-      },
-      {
-        question: "Приведите типовую блок-схему систем интерактивного телевидения, поясните принцип работы.",
-        answer: `
-          <p>Контент-провайдер → головная станция/сервер → IP-сеть → Middleware → абонентская приставка (STB) → телевизор. Запросы от абонента передаются по обратному каналу.</p>
-        `
-      },
-      {
-        question: "Домашняя мультимедийная платформа, поясните её назначение и принципы функционирования.",
-        answer: `
-          <p>Это среда (часто на базе STB), объединяющая ТВ, интернет, игры, видео по запросу и домашнюю автоматизацию в едином интерфейсе.</p>
-        `
-      },
-      {
-        question: "Поясните, какое оборудование и программное обеспечение для формирования контента необходимо при построении домашней мультимедийной платформы.",
-        answer: `
-          <p>STB с поддержкой IP/OTT, медиасервер (NAS), Middleware, клиентские приложения (YouTube, Netflix), система управления (CMS).</p>
-        `
-      },
-      {
-        question: "Приведите виды широкополосных служб и услуг, предоставляемых в СКТ, дайте их характеристику.",
-        answer: `
-          <p>Высокоскоростной интернет (HSI), телефония (VoIP), цифровое ТВ (DVB-C / IPTV), видео по запросу (VOD).</p>
-        `
-      },
-      {
-        question: "Анализ доступа к сети Интернет через СКТ, охарактеризуйте принципы реализации данного вида услуг, стандарты, типовое оборудование.",
-        answer: `
-          <p>По DOCSIS. Оборудование: CMTS (на станции), кабельный модем (у абонента). Данные модулируются QAM, передаются в свободных частотах ТВ-спектра.</p>
-        `
-      },
-      {
-        question: "Анализ доступа к телефонной сети через СКТ охарактеризуйте принципы реализации данного вида услуг, стандарты, типовое оборудование.",
-        answer: `
-          <p>Телефония VoIP поверх IP-сети оператора. Протокол SIP. Оборудование: eMTA (модем с телефонным портом) или отдельный VoIP-адаптер.</p>
-        `
-      },
-      {
-        question: "Поясните назначение кабельных модемов в СКТ, поясните принципы их работы, какие особенности модемов СКТ.",
-        answer: `
-          <p>Модем модулирует исходящие данные (QPSK/QAM) и демодулирует входящие (QAM). Работает в синхронизации с CMTS. Особенность — работа в широкополосном радиочастотном тракте.</p>
-        `
-      },
-      {
-        question: "Охарактеризуйте доступ в Интернет с использованием стандарта DOCSIS, приведите типовые характеристики данного стандарта для различных его поколений.",
-        answer: `
-          <p>DOCSIS 1.x (базовый), 2.0 (улучшен апстрим), 3.0 (канальное объединение, скорость до 1 Гбит/с), 3.1 (OFDM, до 10 Гбит/с DS).</p>
-        `
-      },
-      {
-        question: "Охарактеризуйте доступ в Интернет с использованием альтернативных стандартов (отличных от DOCSIS).",
-        answer: `
-          <p>HomePNA (по телефонной линии), HomePlug (по электропроводке), Ethernet-сети, GPON (оптика в квартиру).</p>
-        `
-      },
-      {
-        question: "Охарактеризуйте способы формирования и кодирования видеосигнала. Какие способы кодирования видеосигнала применяются?",
-        answer: `
-          <p>Внутрикадровое (JPEG-подобное) и межкадровое с предсказанием (MPEG). Кодеки: H.264/AVC, H.265/HEVC, AV1.</p>
-        `
-      },
-      {
-        question: "Приведите основные форматы видеоизображения, используемые в телевизионном вещании, дайте их характеристику.",
-        answer: `
-          <p>SD (576i/p), HD (720p, 1080i/p), Full HD, UHD/4K (2160p), 8K. Различаются разрешением и чересстрочной/прогрессивной разверткой.</p>
-        `
-      },
-      {
-        question: "Поясните, от чего зависит эффективность и качество сжатия видео, какие наиболее распространённые стандарты сжатия используются в ТВ вещании, приведите их характеристику.",
-        answer: `
-          <p>Эффективность зависит от битрейта, типа контента и алгоритма. Стандарты: MPEG-2 (DVB базовый), H.264 (x2 сжатие), H.265 (x4).</p>
-        `
-      },
-      {
-        question: "Поясните, что такое интерактивные видеосервисы VOD, охарактеризуйте их.",
-        answer: `
-          <p>Видео по запросу — абонент выбирает фильм из каталога, может ставить на паузу и перематывать. Виды: SVOD (подписка), TVOD (покупка), AVOD (реклама).</p>
-        `
-      },
-      {
-        question: "Способы доставки цифрового сигнала. Перечислите стандарты ТВ вещания семейства DVB, их назначение, приведите основные технические характеристики.",
-        answer: `
-          <p>DVB-S/S2 (спутник, QPSK/8PSK), DVB-C/C2 (кабель, QAM/OFDM), DVB-T/T2 (эфир, COFDM).</p>
-        `
-      },
-      {
-        question: "Системы IPTV. Поясните назначение, принципы функционирования систем.",
-        answer: `
-          <p>Доставка ТВ по IP-сетям с использованием групповой рассылки (Multicast). Гарантированное качество в управляемой сети оператора.</p>
-        `
-      },
-      {
-        question: "Поясните принципы построения систем передачи мультисервисных сетей систем мобильной связи.",
-        answer: `
-          <p>Переход к All-IP архитектуре (LTE, 5G). Использование пакетной коммутации для голоса (VoLTE), данных и видео.</p>
-        `
-      },
-      {
-        question: "Приведите структуру цифровой сети подвижной связи. Структурная схема сети, принцип функционирования.",
-        answer: `
-          <p>Мобильная станция (MS) → Базовая станция (BTS) → Контроллер (BSC/RNC) → Центр коммутации (MSC) → внешние сети.</p>
-        `
-      },
-      {
-        question: "Центр коммутации цифровой сети подвижной связи, его структура. Оборудование базовой станции. Стандарты сотовой связи. Конфигурация сот и кластеры сети.",
-        answer: `
-          <p>MSC управляет соединениями. BTS содержит приемопередатчики. Кластер — группа сот с неповторяющимися частотами для избежания помех.</p>
-        `
-      },
-      {
-        question: "Сети сотовой подвижной связи стандарта GSM. Основные характеристики стандарта. Принцип передачи сигналов. Процедуры обработки сигнала.",
-        answer: `
-          <p>GSM: FDMA/TDMA. Обработка: речевое кодирование (RPE-LTP) → канальное кодирование → перемежение → шифрование → GMSK модуляция.</p>
-        `
-      },
-      {
-        question: "Сети подвижной сети третьего поколения, технология UMTS. Основные технические характеристики. Отличие от GSM. Структура сетей UMTS.",
-        answer: `
-          <p>UMTS (3G) использует CDMA. Отличие от GSM: более высокая скорость передачи данных, мягкий хэндовер. Структура: UE → NodeB → RNC → Core Network.</p>
-        `
-      },
-      {
-        question: "Сети подвижной связи по технологии LTE. Основные технические характеристики. Структура сетей LTE и UMTS.",
-        answer: `
-          <p>LTE (4G): OFDMA вниз, SC-FDMA вверх. Скорость до 300 Мбит/с. Структура проще: eNodeB → EPC (All-IP), нет контроллера.</p>
-        `
-      },
-      {
-        question: "Привести архитектуру «звезда» волоконно-оптических сетей СКТ, поясните принцип работы.",
-        answer: `
-          <p>От центрального узла (Hub) отдельное волокно к каждому оптическому узлу. Высокая надежность, простая локализация неисправностей.</p>
-        `
-      },
-      {
-        question: "Привести архитектуру «кольцо» волоконно-оптических сетей СКТ, поясните принцип работы.",
-        answer: `
-          <p>Волокно проходит от узла к узлу, замыкаясь в кольцо. При обрыве трафик автоматически направляется в обход — сеть самовосстанавливается.</p>
-        `
-      },
-      {
-        question: "Перечислите преимущества и недостатки ВОЛС при использовании в составе СКТ.",
-        answer: `
-          <p><b>Преимущества:</b> большая полоса, малое затухание, помехозащищенность, отсутствие «земляных» петель.</p>
-          <p><b>Недостатки:</b> высокая стоимость монтажа, необходимость специального инструмента, хрупкость.</p>
-        `
-      },
-      {
-        question: "Поясните общие принципы кодирования MPEG-1, дайте характеристику данному стандарту.",
-        answer: `
-          <p>MPEG-
+    <script>
+        (function() {
+            // ─────── ЗВЁЗДЫ ───────
+            function createStars(layerId, count) {
+                const layer = document.getElementById(layerId);
+                let html = '';
+                for (let i = 0; i < count; i++) {
+                    const size = Math.random() * 2 + 0.6;
+                    const left = Math.random() * 100;
+                    const top = Math.random() * 100;
+                    const duration = Math.random() * 3.5 + 2.5;
+                    const delay = Math.random() * 5;
+                    const driftDur = Math.random() * 8 + 6;
+                    html += `<div class="star" style="
+                        width:${size}px; height:${size}px;
+                        left:${left}%; top:${top}%;
+                        --duration:${duration}s;
+                        --delay:${delay}s;
+                        --drift-dur:${driftDur}s;
+                    "></div>`;
+                }
+                layer.innerHTML = html;
+                return layer;
+            }
+            const starsLayer1 = createStars('starsLayer1', 120);
+            const starsLayer2 = createStars('starsLayer2', 75);
+
+            // Параллакс при скролле
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        const y = window.scrollY;
+                        starsLayer1.style.transform = `translateY(${y * 0.012}px)`;
+                        starsLayer2.style.transform = `translateY(${y * 0.025}px)`;
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+
+            // ─────── ПАДАЮЩИЕ ЗВЁЗДЫ ───────
+            function spawnShootingStar() {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.left = Math.random() * 75 + '%';
+                star.style.top = Math.random() * 40 + '%';
+                document.body.appendChild(star);
+                star.addEventListener('animationend', () => star.remove());
+            }
+            setInterval(() => {
+                if (Math.random() < 0.55) spawnShootingStar();
+            }, 3500);
+            // Первая через секунду
+            setTimeout(spawnShootingStar, 800);
+
+            // ─────── ИНТРО ───────
+            const introOverlay = document.getElementById('introOverlay');
+            // Удаляем интро после анимации
+            introOverlay.addEventListener('animationend', (e) => {
+                if (e.target === introOverlay && e.animationName === 'introFadeOut') {
+                    introOverlay.remove();
+                }
+            });
+            // На всякий случай удалим через 2.5с
+            setTimeout(() => {
+                if (introOverlay.parentNode) introOverlay.remove();
+            }, 2500);
+
+            // ─────── ДАННЫЕ ───────
+            const groups = [
+                { title: '📡 Основы СКТ, параметры, частоты', questions: [1,2,3,4,5] },
+                { title: '🔌 Пассивные компоненты коаксиальных сетей', questions: [6,7,8,9,10,11,12] },
+                { title: '⚡ Усилители и оптические интерфейсы', questions: [13,14,15,16,17,18,19,20] },
+                { title: '🏠 Распределительные сети и ВОЛС', questions: [21,22,23,24,25,26,27] },
+                { title: '📡 Головные станции, кодирование, интерактив', questions: [28,29,30,31,32,33,34,35] },
+                { title: '🌐 Широкополосные службы, DOCSIS, интернет', questions: [36,37,38,39,40,41] },
+                { title: '🎬 Видео, сжатие, IPTV, DVB', questions: [42,43,44,45,46,47] },
+                { title: '📶 Мобильные сети (GSM, UMTS, LTE)', questions: [48,49,50,51,52,53] },
+                { title: '🔬 Волоконная оптика и конструктив', questions: [54,55,56,57,58,59,60,61,62,63,64,65] }
+            ];
+
+            const allQuestions = [
+                { q: "Приведите основные этапы развития СКТ, поясните их особенности на примере структурных схем сетей кабельного телевидения.",
+                    a: `<p><strong>Основные этапы:</strong></p><ul><li><strong>Коллективные антенны (СКПТ):</strong> одна антенна на дом, сигнал распределяется по коаксиальному кабелю. Усиление только на входе.</li><li><strong>Гибридные волоконно-коаксиальные сети (HFC):</strong> оптика до узла, далее коаксиал. Появляется обратный канал.</li><li><strong>Цифровые интерактивные сети:</strong> DOCSIS, IPTV, VOD. Активное использование IP-протоколов и глубокое проникновение оптики.</li></ul><p>В ранних схемах – антенна → усилитель → магистраль → ответвители. В HFC добавляется оптический узел и обратный канал.</p>` },
+                { q: "Перечислите основные параметры, используемые для настройки и расчетов СКТ, дайте их определения, поясните особенности.",
+                    a: `<p><strong>Основные параметры:</strong></p><ul><li><strong>Отношение сигнал/шум (C/N):</strong> разница между уровнем несущей и шумом. Определяет качество изображения.</li><li><strong>Нелинейные искажения CSO/CTB:</strong> продукты интермодуляции, возникающие в усилителях.</li><li><strong>Уровень сигнала (дБмкВ):</strong> должен быть в пределах, заданных стандартом.</li><li><strong>АЧХ:</strong> неравномерность усиления в рабочей полосе частот.</li></ul>` },
+                { q: "Перечислите основные параметры усилителей СКТ, дайте их определения, поясните необходимость их применения.",
+                    a: `<p><strong>Параметры усилителей:</strong></p><ul><li><strong>Коэффициент усиления (G):</strong> разница между выходным и входным уровнем, дБ.</li><li><strong>Максимальный выходной уровень:</strong> уровень, при котором искажения остаются допустимыми.</li><li><strong>Коэффициент шума (NF):</strong> ухудшение C/N, вносимое усилителем.</li><li><strong>Диапазон АРУ:</strong> автоматическая регулировка усиления при изменении входного уровня.</li></ul><p>Применяются для компенсации затухания в кабеле и обеспечения необходимого уровня сигнала у абонента.</p>` },
+                { q: "Приведите примеры основных разновидностей линейных искажений ТВ сигнала, поясните причины их возникновения в сетях СКТ и способы борьбы.",
+                    a: `<p><strong>Линейные искажения:</strong> неравномерность АЧХ и нелинейность фазы. Проявляются как повторы контуров, снижение чёткости.</p><p><strong>Причины:</strong> длинные каскады усилителей, несогласованные отводы, некачественный кабель.</p><p><strong>Борьба:</strong> эквалайзеры, корректоры группового времени замедления, точное согласование阻抗.</p>` },
+                { q: "Как осуществляется выбор рабочих частот для ретрансляции программ в СКТ, диапазоны частот для ТВ вещания, поясните особенности формирования сетки частот СКТ.",
+                    a: `<p>Используются диапазоны VHF (48,5–230 МГц) и UHF (470–862 МГц). В СКТ прямой канал (DS) — 47–862 МГц, обратный (US) — 5–42 МГц (Европа). Частоты выбираются по частотному плану, исключая взаимные помехи между каналами.</p>` },
+                { q: "Резистивные элементы, аттенюаторы, их назначение, приведите типовые схемы аттенюаторов, поясните их работу.",
+                    a: `<p>Аттенюаторы — резистивные делители для ослабления сигнала. Типовые схемы: Т-образная и П-образная. Обеспечивают постоянное входное/выходное сопротивление 75 Ом при любом ослаблении.</p>` },
+                { q: "Трансформаторы и симметрирующие устройства, их назначение, приведите типовые схемы симметрирующих устройств, поясните их работу.",
+                    a: `<p>Симметрирующие устройства (балун) преобразуют симметричную линию (300 Ом) в несимметричную (75 Ом). Реализуются на ферритовых трансформаторах с отводом от средней точки.</p>` },
+                { q: "Перечислите основные стандарты, регламентирующие СКТ, дайте краткую характеристику каждого из них.",
+                    a: `<p>EN 50083 (европейский стандарт параметров сигнала), ГОСТ Р 52023 (российский аналог), DOCSIS (передача данных по коаксиалу), DVB-C/C2 (цифровое ТВ в кабеле).</p>` },
+                { q: "Поясните назначение разветвителей в СКТ, приведите их схемы, поясните принцип работы.",
+                    a: `<p>Разветвитель (splitter) делит входную мощность поровну между выходами. Реализуется на резисторах или широкополосных трансформаторах. Схема — «звезда».</p>` },
+                { q: "Поясните назначение фильтров в СКТ, какие существуют типы фильтров, приведите их схемы.",
+                    a: `<p>Фильтры нужны для выделения или подавления частотных диапазонов. Типы: ФНЧ, ФВЧ, полосовые, режекторные. Пример — канальный фильтр для выделения одного мультиплекса.</p>` },
+                { q: "Поясните назначение диплексоров и мультиплексоров в СКТ, приведите их схемы, поясните принцип работы.",
+                    a: `<p>Диплексор разделяет прямой и обратный каналы (фильтры НЧ/ВЧ). Мультиплексор объединяет/разделяет несколько частотных диапазонов в одном кабеле.</p>` },
+                { q: "Поясните назначение инжекторов питания в СКТ, приведите их схемы, поясните принцип работы.",
+                    a: `<p>Инжектор вводит переменное напряжение (обычно ~65 В) в коаксиальный кабель для дистанционного питания магистральных усилителей. Содержит ВЧ-фильтр для отделения сигнала от цепи питания.</p>` },
+                { q: "Усилители сигнала, используемые на коаксиальных участках СКТ. Поясните назначение домовых и магистральных усилителей сигнала, в чем их отличие.",
+                    a: `<p><strong>Домовые</strong> — небольшой коэффициент усиления, работа в лёгких условиях, для этажной разводки. <strong>Магистральные</strong> — высокий выходной уровень, АРУ, термокомпенсация, рассчитаны на каскадирование в тяжёлых условиях.</p>` },
+                { q: "Приведите структурную схему магистрального усилителя СКТ с обратным каналом, поясните её работу.",
+                    a: `<p>Два тракта (DS и US), разделённые диплексорами. Прямой тракт: вход → предусилитель → аттенюатор → эквалайзер → мощный выходной каскад → выход. Обратный тракт: вход → малошумящий усилитель → регулировка уровня → выход.</p>` },
+                { q: "Приведите типовые структурные схемы выходных каскадов усилителей СКТ, поясните их работу.",
+                    a: `<p>Обычно применяется двухтактный (push-pull) каскад на мощных СВЧ-транзисторах. Это снижает чётные гармоники и увеличивает выходную мощность при сохранении линейности.</p>` },
+                { q: "Абонентские розетки и ответвители, поясните назначение, устройство, приведите схему абонентского ответвителя и поясните её работу.",
+                    a: `<p>Абонентский ответвитель (tap) отводит малую часть сигнала к абоненту, не разрывая магистральную линию. Состоит из направленного ответвителя и внутреннего делителя.</p>` },
+                { q: "Поясните назначение оптических передатчиков в СКТ, приведите типовую структурную схему и поясните её работу.",
+                    a: `<p>Оптический передатчик преобразует электрический ВЧ-сигнал в оптический с помощью лазера (DFB). Включает усилитель, схему стабилизации тока накачки и контроль выходной мощности.</p>` },
+                { q: "Поясните назначение оптических приемников в СКТ, приведите типовую структурную схему и поясните её работу.",
+                    a: `<p>Приёмник (оптический узел) преобразует оптический сигнал в электрический с помощью PIN-фотодиода, затем усиливает его до уровня, необходимого для подачи в коаксиальную сеть.</p>` },
+                { q: "Приведите структурную схему магистрального усилителя АС1000 (комплектация как усилитель), поясните её работу.",
+                    a: `<p>Вход → диплексор → аттенюатор → эквалайзер → предусилитель → выходной каскад → диплексор → выход. Обратный канал пассивно проходит через фильтр диплексора.</p>` },
+                { q: "Приведите структурную схему магистрального усилителя АС1000 в комплектации узла, поясните её работу.",
+                    a: `<p>Добавлен оптический приёмник на входе и оптический передатчик для обратного канала. Устройство выполняет роль оптического узла в гибридной сети.</p>` },
+                { q: "Приведите древовидную структурную схему домовой распределительной сети СКТ (на коаксиальном кабеле), поясните её работу.",
+                    a: `<p>Кабель от домового усилителя последовательно проходит через ответвители (tap). Отводы подключаются к абонентским розеткам. Недостаток — накопление шумов в обратном канале.</p>` },
+                { q: "Приведите структурную схему домовой распределительной сети СКТ типа «звезда» (на коаксиальном кабеле), поясните её работу.",
+                    a: `<p>От одного разветвителя (splitter) отдельные кабели идут напрямую к каждой квартирной розетке. Максимальная развязка между абонентами и защита от помех.</p>` },
+                { q: "Поясните назначение оптических усилителей и повторителей в СКТ. Чем отличается усилитель от повторителя сигнала?",
+                    a: `<p><strong>Усилитель (EDFA)</strong> усиливает световой сигнал напрямую, без преобразования в электрический. <strong>Повторитель</strong> принимает оптический сигнал, регенерирует его в электрическом виде и передаёт заново — полностью устраняет накопленные шумы и искажения.</p>` },
+                { q: "Поясните назначение систем волнового мультиплексирования. Приведите типовые структурные схемы, поясните их работу.",
+                    a: `<p>WDM (CWDM/DWDM) позволяет передавать несколько независимых оптических несущих (длин волн) по одному волокну, кратно увеличивая пропускную способность. Схема: мультиплексор → волокно → демультиплексор.</p>` },
+                { q: "Поясните назначение оптических разветвителей, поясните их работу, перечислите требования к оптическим разветвителям.",
+                    a: `<p>Разветвитель (сплиттер) делит оптическую мощность без селективности по длине волны. Требования: низкие вносимые потери, равномерность деления, широкая полоса пропускания.</p>` },
+                { q: "Поясните назначение оптических соединителей, поясните их характеристики, перечислите требования к оптическим соединителям.",
+                    a: `<p>Соединители (коннекторы SC/APC, LC) обеспечивают разъёмное соединение волокон. Требования: вносимые потери < 0.3 дБ, обратные потери > 60 дБ (для APC-полировки).</p>` },
+                { q: "Архитектура волоконно-оптических линий связи. Приведите типовую структурную схему ВОЛС СКТ, поясните её работу.",
+                    a: `<p>Головная станция → оптический передатчик → ВОЛС (кольцо или звезда) → оптический узел → коаксиальная домовая сеть. Оптика обеспечивает магистральную доставку с минимальными потерями.</p>` },
+                { q: "Эфирный антенный пост. Поясните назначение, приведите типовую структурную схему, поясните работу схемы.",
+                    a: `<p>Приём эфирных ТВ-каналов: антенна → малошумящий усилитель → конвертор каналов → сумматор → подача в распределительную сеть.</p>` },
+                { q: "Спутниковый антенный пост. Поясните назначение, приведите типовую структурную схему, поясните работу схемы.",
+                    a: `<p>Приём со спутника: антенна → LNB (конвертер) → мультисвич или трансмодулятор (QPSK в DVB-C) → головная станция.</p>` },
+                { q: "Перечислите виды головных станций (ГС) и их категории, поясните особенности ГС различных видов и категорий.",
+                    a: `<p><strong>Аналоговые</strong> (модуляторы), <strong>цифровые</strong> (трансмодуляция DVB-S/S2 в DVB-C), <strong>IP-головки</strong> (MPEG-over-IP). Отличаются способом формирования выходного сигнала и функциональными возможностями.</p>` },
+                { q: "Применение систем адресного кодирования в СКТ, поясните их назначение и способы реализации.",
+                    a: `<p>Условный доступ (CAS) ограничивает просмотр платных каналов. Реализуется через смарт-карты, CAM-модули, системы шифрования (DVB-Crypt, Verimatrix).</p>` },
+                { q: "Поясните для чего предназначены системы интерактивного телевидения, приведите общие сведения о них, поясните терминологию.",
+                    a: `<p>Интерактивное ТВ позволяет абоненту управлять контентом: видео по запросу (VoD), перемотка, пауза, приложения. Ключевые компоненты: STB (приставка), Middleware (ПО посредник), обратный канал.</p>` },
+                { q: "Приведите типовую блок-схему систем интерактивного телевидения, поясните принцип работы.",
+                    a: `<p>Контент-провайдер → сервер/головная станция → IP-сеть → Middleware → STB → телевизор. Запросы от абонента передаются по обратному каналу на сервер.</p>` },
+                { q: "Домашняя мультимедийная платформа, поясните её назначение и принципы функционирования.",
+                    a: `<p>Это среда (обычно на базе STB), объединяющая ТВ, интернет, игры, видео по запросу, домашнюю автоматизацию в едином пользовательском интерфейсе.</p>` },
+                { q: "Поясните, какое оборудование и программное обеспечение для формирования контента необходимо при построении домашней мультимедийной платформы.",
+                    a: `<p>STB с поддержкой IP/OTT, медиасервер (NAS), Middleware, клиентские приложения (YouTube, Netflix), система управления контентом (CMS).</p>` },
+                { q: "Приведите виды широкополосных служб и услуг, предоставляемых в СКТ, дайте их характеристику.",
+                    a: `<p>HSI (высокоскоростной интернет), VoIP (телефония), цифровое ТВ (DVB-C / IPTV), видео по запросу (VOD), облачные сервисы.</p>` },
+                { q: "Анализ доступа к сети Интернет через СКТ, охарактеризуйте принципы реализации данного вида услуг, стандарты, типовое оборудование.",
+                    a: `<p>По стандарту DOCSIS. Оборудование: CMTS (Cable Modem Termination System) на головной станции, кабельный модем у абонента. Данные модулируются QAM и передаются в свободных частотных каналах ТВ-спектра.</p>` },
+                { q: "Анализ доступа к телефонной сети через СКТ, охарактеризуйте принципы реализации данного вида услуг, стандарты, типовое оборудование.",
+                    a: `<p>Телефония VoIP поверх IP-сети оператора. Протокол SIP. Оборудование: eMTA (встроенный модем с телефонным портом) или отдельный VoIP-адаптер.</p>` },
+                { q: "Поясните назначение кабельных модемов в СКТ, поясните принципы их работы, какие особенности модемов СКТ.",
+                    a: `<p>Модем модулирует исходящие данные (QPSK/QAM) и демодулирует входящие (QAM). Работает в постоянной синхронизации с CMTS. Особенность — функционирование в широкополосном РЧ-тракте совместно с ТВ-сигналами.</p>` },
+                { q: "Охарактеризуйте доступ в Интернет с использованием стандарта DOCSIS, приведите типовые характеристики данного стандарта для различных его поколений.",
+                    a: `<p>DOCSIS 1.x (базовый), 2.0 (улучшен upstream), 3.0 (канальное объединение, до 1 Гбит/с), 3.1 (OFDM, до 10 Гбит/с downstream).</p>` },
+                { q: "Охарактеризуйте доступ в Интернет с использованием альтернативных стандартов (отличных от DOCSIS).",
+                    a: `<p>HomePNA (по телефонной проводке), HomePlug (по электросети), Ethernet-сети, GPON (оптика до квартиры).</p>` },
+                { q: "Охарактеризуйте способы формирования и кодирования видеосигнала. Какие способы кодирования видеосигнала применяются?",
+                    a: `<p>Внутрикадровое (I-кадры, подобно JPEG) и межкадровое с предсказанием движения (P и B кадры). Кодеки: H.264/AVC, H.265/HEVC, AV1.</p>` },
+                { q: "Приведите основные форматы видеоизображения, используемые в телевизионном вещании, дайте их характеристику.",
+                    a: `<p>SD (576i/p), HD (720p, 1080i/p), Full HD (1080p), UHD/4K (2160p), 8K. Различаются разрешением, типом развёртки (i/p) и битрейтом.</p>` },
+                { q: "Поясните, от чего зависит эффективность и качество сжатия видео, какие наиболее распространённые стандарты сжатия используются в ТВ вещании, приведите их характеристику.",
+                    a: `<p>Зависит от битрейта, сложности контента и алгоритма кодека. Стандарты: MPEG-2 (базовый для DVB), H.264/AVC (сжатие в ~2 раза лучше MPEG-2), H.265/HEVC (ещё в ~2 раза эффективнее).</p>` },
+                { q: "Поясните, что такое интерактивные видеосервисы VOD, охарактеризуйте их.",
+                    a: `<p>Видео по запросу (Video on Demand): абонент выбирает фильм из каталога и управляет воспроизведением. Виды: SVOD (подписка), TVOD (покупка/аренда), AVOD (с рекламой).</p>` },
+                { q: "Способы доставки цифрового сигнала. Перечислите стандарты ТВ вещания семейства DVB, их назначение, приведите основные технические характеристики.",
+                    a: `<p>DVB-S/S2 (спутник, QPSK/8PSK), DVB-C/C2 (кабель, QAM/OFDM), DVB-T/T2 (эфир, COFDM). Каждый определяет модуляцию, канальное кодирование и структуру транспортного потока.</p>` },
+                { q: "Системы IPTV. Поясните назначение, принципы функционирования систем.",
+                    a: `<p>Доставка ТВ-контента по IP-сетям с использованием групповой рассылки (Multicast). Гарантированное качество (QoS) в управляемой сети оператора.</p>` },
+                { q: "Поясните принципы построения систем передачи мультисервисных сетей систем мобильной связи.",
+                    a: `<p>Переход к All-IP архитектуре (LTE, 5G). Пакетная коммутация для всех видов трафика: голос (VoLTE), данные, видео. Единая транспортная IP-сеть.</p>` },
+                { q: "Приведите структуру цифровой сети подвижной связи. Структурная схема сети, принцип функционирования.",
+                    a: `<p>Мобильная станция (MS) → Базовая станция (BTS) → Контроллер (BSC/RNC) → Центр коммутации (MSC) → внешние сети (PSTN, Internet).</p>` },
+                { q: "Центр коммутации цифровой сети подвижной связи, его структура. Оборудование базовой станции. Стандарты сотовой связи. Конфигурация сот и кластеры сети.",
+                    a: `<p>MSC управляет установлением соединений и биллингом. BTS содержит приёмопередатчики и антенны. Кластер — группа сот с неповторяющимися частотами для исключения соканальных помех.</p>` },
+                { q: "Сети сотовой подвижной связи стандарта GSM. Основные характеристики стандарта. Принцип передачи сигналов. Процедуры обработки сигнала.",
+                    a: `<p>GSM: FDMA/TDMA, диапазоны 900/1800 МГц. Обработка: речевое кодирование (RPE-LTP) → канальное кодирование → перемежение → шифрование → GMSK-модуляция.</p>` },
+                { q: "Сети подвижной сети третьего поколения, технология UMTS. Основные технические характеристики. Отличие от GSM. Структура сетей UMTS.",
+                    a: `<p>UMTS (3G) использует W-CDMA. Выше скорость передачи данных, мягкий хэндовер. Структура: UE → NodeB → RNC → Core Network (пакетная + коммутация каналов).</p>` },
+                { q: "Сети подвижной связи по технологии LTE. Основные технические характеристики. Структура сетей LTE.",
+                    a: `<p>LTE (4G): OFDMA вниз, SC-FDMA вверх. Скорость до 300 Мбит/с. Упрощённая структура: eNodeB → EPC (Evolved Packet Core), полностью All-IP, без контроллера.</p>` },
+                { q: "Привести архитектуру «звезда» волоконно-оптических сетей СКТ, поясните принцип работы.",
+                    a: `<p>От центрального узла (Hub) отдельное волокно к каждому оптическому узлу или дому. Высокая надёжность, простая локализация неисправностей.</p>` },
+                { q: "Привести архитектуру «кольцо» волоконно-оптических сетей СКТ, поясните принцип работы.",
+                    a: `<p>Волокно проходит от узла к узлу и замыкается в кольцо. При обрыве трафик автоматически направляется в обход — сеть самовосстанавливается.</p>` },
+                { q: "Перечислите преимущества и недостатки ВОЛС при использовании в составе СКТ.",
+                    a: `<p><strong>Преимущества:</strong> огромная полоса пропускания, малое затухание, помехозащищённость, отсутствие «земляных» петель. <strong>Недостатки:</strong> высокая стоимость монтажа, потребность в специнструменте, хрупкость волокна.</p>` },
+                { q: "Поясните общие принципы кодирования MPEG-1, дайте характеристику данному стандарту.",
+                    a: `<p>MPEG-1: низкое разрешение (до 352×288), битрейт ~1.5 Мбит/с. Применялся в Video CD. Межкадровое сжатие с P- и B-кадрами.</p>` },
+                { q: "Поясните общие принципы кодирования MPEG-2, дайте характеристику данному стандарту.",
+                    a: `<p>MPEG-2: поддержка чересстрочной развёртки и высокого качества. Стандарт для DVD и DVB-вещания. Профили Main и High.</p>` },
+                { q: "Поясните общие принципы кодирования MPEG-4, дайте характеристику данному стандарту.",
+                    a: `<p>MPEG-4 (H.264/AVC): улучшенное предсказание движения, контекстно-адаптивное кодирование. Высокая эффективность при низких битрейтах.</p>` },
+                { q: "Перечислите основные компоненты ВОЛС. Поясните их назначение.",
+                    a: `<p>Оптическое волокно (среда передачи), лазерный передатчик, фотодиодный приёмник, оптический усилитель (EDFA), WDM-мультиплексоры.</p>` },
+                { q: "Поясните, что такое одномодовые и многомодовые оптические волокна, кабели с каким типом ОВ предпочтительны для СКТ?",
+                    a: `<p>Многомод (50/62.5 мкм) — короткие расстояния, LED-источники. Одномод (9/125 мкм) — дальняя связь, лазерные источники. В СКТ магистрально применяется одномод.</p>` },
+                { q: "Какие способы модуляции находят применение в распределительных сетях СКТ, использующих ВОЛС?",
+                    a: `<p>Прямая модуляция интенсивности лазера (AM-VSB) для аналогового ТВ. В цифровых системах — NRZ-модуляция лазера с последующей QAM-модуляцией поднесущей.</p>` },
+                { q: "Поясните, в чём заключаются конструктивные особенности СКТ на основе ВОЛС? На каких участках сети возможно использование ВОЛС.",
+                    a: `<p>Гибридная сеть (HFC): оптика от головной станции до оптического узла (FTTN, FTTB) или до квартиры (FTTH). Коаксиал — только на последних метрах абонентской разводки.</p>` },
+                { q: "Поясните, на какие группы подразделяются многомодовые волокна, укажите особенности каждой из групп.",
+                    a: `<p>OM1/OM2 (устаревшие, для LED), OM3/OM4 (лазерная оптимизация, скорости 10–100G Ethernet), OM5 (поддержка мультиволновой передачи).</p>` },
+                { q: "Поясните, на какие группы делятся одномодовые волокна, укажите особенности каждой из групп.",
+                    a: `<p>G.652 (стандартное, с минимумом дисперсии на 1310 нм), G.655 (NZDSF — смещённая ненулевая дисперсия для DWDM), G.657 (изгибостойкое, для квартирной разводки).</p>` }
+            ];
+
+            // ─────── ПОСТРОЕНИЕ DOM ───────
+            const container = document.getElementById('faqContainer');
+
+            function renderFAQ() {
+                let html = '';
+                groups.forEach((group, gi) => {
+                    html +=
+                        `<div class="group-title" data-group="${gi}">${group.title}</div>`;
+                    group.questions.forEach(qNum => {
+                        const item = allQuestions[qNum - 1];
+                        html += `
+                        <details data-q="${qNum}">
+                            <summary>
+                                <span class="q-num">${qNum}</span>
+                                <span class="q-text">${escapeHtml(item.q)}</span>
+                                <span class="arrow-icon">▶</span>
+                            </summary>
+                            <div class="answer">${item.a}</div>
+                        </details>`;
+                    });
+                });
+                container.innerHTML = html;
+
+                // Восстановление открытых вопросов из localStorage
+                const savedOpen = JSON.parse(localStorage.getItem('mptOpenQuestions') || '[]');
+                savedOpen.forEach(num => {
+                    const details = container.querySelector(`details[data-q="${num}"]`);
+                    if (details) details.open = true;
+                });
+            }
+
+            function escapeHtml(text) {
+                return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            renderFAQ();
+
+            // ─────── АККОРДЕОН + СОХРАНЕНИЕ ───────
+            container.addEventListener('toggle', (e) => {
+                const target = e.target;
+                if (target.tagName !== 'DETAILS') return;
+                if (target.open) {
+                    // Закрыть остальные
+                    container.querySelectorAll('details[open]').forEach(d => {
+                        if (d !== target) d.open = false;
+                    });
+                    // Тактильный отклик на мобильных
+                    if (window.navigator && window.navigator.vibrate) {
+                        window.navigator.vibrate(8);
+                    }
+                }
+                // Сохранить список открытых
+                const openNums = [];
+                container.querySelectorAll('details[open]').forEach(d => {
+                    const num = d.getAttribute('data-q');
+                    if (num) openNums.push(Number(num));
+                });
+                localStorage.setItem('mptOpenQuestions', JSON.stringify(openNums));
+            });
+
+            // ─────── КНОПКИ РАЗВЕРНУТЬ/СВЕРНУТЬ ───────
+            document.getElementById('expandAllBtn').addEventListener('click', () => {
+                container.querySelectorAll('details').forEach(d => d.open = true);
+            });
+            document.getElementById('collapseAllBtn').addEventListener('click', () => {
+                container.querySelectorAll('details').forEach(d => d.open = false);
+            });
+
+            // ─────── ПОИСК (ИСПРАВЛЕН) ───────
+            const searchInput = document.getElementById('searchInput');
+            const searchClear = document.getElementById('searchClear');
+            const noResults = document.getElementById('noResults');
+            const allDetails = () => container.querySelectorAll('details');
+            const allGroupTitles = () => container.querySelectorAll('.group-title');
+
+            function performSearch() {
+                const query = searchInput.value.toLowerCase().trim();
+
+                // Показываем/скрываем кнопку очистки
+                if (query.length > 0) {
+                    searchClear.classList.add('visible');
+                } else {
+                    searchClear.classList.remove('visible');
+                }
+
+                if (query === '') {
+                    // Показать всё
+                    allDetails().forEach(d => d.classList.remove('search-hidden'));
+                    allGroupTitles().forEach(g => g.classList.remove('search-hidden'));
+                    noResults.classList.remove('visible');
+                    return;
+                }
+
+                let anyVisible = false;
+
+                allDetails().forEach(d => {
+                    const qTextEl = d.querySelector('.q-text');
+                    const answerEl = d.querySelector('.answer');
+                    const qText = qTextEl ? qTextEl.textContent.toLowerCase() : '';
+                    const aText = answerEl ? answerEl.textContent.toLowerCase() : '';
+
+                    if (qText.includes(query) || aText.includes(query)) {
+                        d.classList.remove('search-hidden');
+                        anyVisible = true;
+                    } else {
+                        d.classList.add('search-hidden');
+                    }
+                });
+
+                // Скрыть заголовки групп, в которых нет видимых вопросов
+                allGroupTitles().forEach(title => {
+                    let next = title.nextElementSibling;
+                    let groupHasVisible = false;
+                    while (next && !next.classList.contains('group-title')) {
+                        if (next.tagName === 'DETAILS' && !next.classList.contains('search-hidden')) {
+                            groupHasVisible = true;
+                            break;
+                        }
+                        next = next.nextElementSibling;
+                    }
+                    if (groupHasVisible) {
+                        title.classList.remove('search-hidden');
+                    } else {
+                        title.classList.add('search-hidden');
+                    }
+                });
+
+                if (!anyVisible) {
+                    noResults.classList.add('visible');
+                } else {
+                    noResults.classList.remove('visible');
+                }
+            }
+
+            searchInput.addEventListener('input', performSearch);
+
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                performSearch();
+                searchInput.focus();
+            });
+
+            // ─────── КНОПКА НАВЕРХ ───────
+            const scrollBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    scrollBtn.classList.add('visible');
+                } else {
+                    scrollBtn.classList.remove('visible');
+                }
+            });
+            scrollBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            console.log('✨ МДК 02.02 — всё готово. Удачной подготовки к экзамену!');
+        })();
+    </script>
+</body>
+</html>
